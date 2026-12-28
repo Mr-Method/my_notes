@@ -8,6 +8,8 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      NO_MKDOCS_2_WARNING: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,13 +17,3 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - run: mkdocs gh-deploy --force
-      - name: Custom domain
-        run: |
-          git fetch origin gh-pages
-          git checkout gh-pages
-          printf '%s\n' ndp.pp.ua > CNAME
-          git add CNAME
-          if ! git diff --cached --quiet; then
-            git commit -m "Set CNAME"
-            git push origin gh-pages
-          fi
