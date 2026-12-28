@@ -2,6 +2,9 @@ site_name: Мій Нотатник
 site_description: Нотатки по NoDeny, Debian, FreeBSD і мережі
 site_url: https://ndp.pp.ua/
 docs_dir: docs
+repo_url: https://github.com/Mr-Method/my_notes
+repo_name: Mr-Method/my_notes
+edit_uri: edit/main/docs/
 
 validation:
   omitted_files: info
@@ -13,9 +16,8 @@ validation:
 theme:
   name: material
   language: uk
-theme:
-  name: material
-  language: uk
+  icon:
+    repo: fontawesome/brands/github
   features:
     # Прибираємо navigation.sections — тоді папки 1-го рівня теж матимуть стрілочки згортання
     # Прибираємо navigation.expand — тоді гілки будуть згорнуті, поки ви на них не натиснете
@@ -27,16 +29,14 @@ theme:
     - content.code.copy
     - toc.follow
   palette:
-    - media: "(prefers-color-scheme: dark)"
-      scheme: default
-      toggle:
-        icon: material/brightness-7
-        name: Темна тема
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
+    - scheme: slate
       toggle:
         icon: material/brightness-4
         name: Світла тема
+    - scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Темна тема
 
 plugins:
   - search
