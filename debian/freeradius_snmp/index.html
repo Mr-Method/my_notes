@@ -1,0 +1,3598 @@
+
+<!doctype html>
+<html lang="uk" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Нотатки по NoDeny, Debian, FreeBSD і мережі">
+      
+      
+      
+        <link rel="canonical" href="https://ndp.pp.ua/debian/freeradius_snmp/">
+      
+      
+        <link rel="prev" href="../freeradius_last/">
+      
+      
+        <link rel="next" href="../hp_raid/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>FreeRADIUS SNMP - Мій Нотатник</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#freeradius-snmp" class="md-skip">
+          Перейти до змісту
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Хедер">
+    <a href="../.." title="Мій Нотатник" class="md-header__button md-logo" aria-label="Мій Нотатник" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Мій Нотатник
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              FreeRADIUS SNMP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Світла тема"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Світла тема" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Темна тема"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Темна тема" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Пошук" placeholder="Пошук" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Шукати">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистити" aria-label="Очистити" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Пошук розпочато
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Mr-Method/my_notes" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mr-Method/my_notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навігація" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Мій Нотатник" class="md-nav__button md-logo" aria-label="Мій Нотатник" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Мій Нотатник
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Mr-Method/my_notes" title="Перейти до вихідного коду" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Mr-Method/my_notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Мій Нотатник
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debian
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Debian
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debian_init/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debian configure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nftables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nftables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fail2ban/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fail2Ban
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodeny/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NoDeny Next
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../apache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Apache
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../certbot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CertBot Lets Encrypt
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../freeradius/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FreeRadius Debian
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../freeradius_last/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FreeRadius InkBridge
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FreeRADIUS SNMP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FreeRADIUS SNMP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#control-socket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        control-socket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#snmpd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        snmpd
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prava-debian-snmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Права Debian-snmp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skrypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Скрипт
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OID
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zabbix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zabbix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prtg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diahnostyka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Діагностика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trap-y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trap-и
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hp_raid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HPE RAID Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lvmresize/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HDD Resize
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mariadb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MariaDB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nfs_client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NFS Share
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ooklaserver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OoklaServer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pdns_dnsdist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PowerDNS DNSDist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pdns_recursor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PowerDNS  Recursor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pdns_server/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PowerDNS Server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../percona8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Percona MySQL Server 8.0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../percona84/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Percona MySQL Server 8.4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../percona_mm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Percona mm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phpmyadmin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    phpMyAdmin
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../powerdns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PowerDNS AIO
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pxcluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Percona XtraDB Cluster
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../supervisord/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supervisord
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../syslog-ng/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syslog-NG
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vscode_ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zabbix_agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Zabbix agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hpe
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hpe
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hpe/hp-ilo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Використання IP-KVM(HP-iLo) на серверах HP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hpe/raidtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HPE RAID Tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../juniper/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Juniper
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Juniper
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../juniper/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Початок
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../juniper/basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basic
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../juniper/mx_bras/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mx bras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../juniper/readlist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Readlist
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../nodeny/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodeny
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Nodeny
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/docs/calls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Підпрограми calls.pm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/docs/debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Debug.pm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/docs/kernel/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Модулі ядра
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/docs/patching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Система патчингу
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/docs/services/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Створення модулів послуг
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/docs/start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Програмування
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/docs/web.op/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web.op
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/modules/p5_radius3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    p5-radius3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/modules/pon_bdcom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pon bdcom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/modules/pon_stels/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pon stels
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/modules/pon_vsolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pon vsolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/modules/pon_zte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pon zte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../nodeny/modules/ponmon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ponmon
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Perl
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Perl
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../perl/array/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    delete element from ARRAY by value
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../perl/hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    %hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../perl/helpfull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Корисні функції Perl
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../perl/start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxmox
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proxmox
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proxmox/cluster/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Додатково
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proxmox/install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proxmox/proxmox-cluster-remove/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proxmox cluster remove
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_4" id="__nav_7_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jail
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Jail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proxmox/jail/dnsmasq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Встановлення і налаштування dnsmasq для proxmox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mkdocs/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MkDocs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MkDocs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mkdocs/about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mkdocs/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mkdocs/syntax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Syntax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mkdocs/plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Зміст">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Зміст
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#control-socket" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        control-socket
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#snmpd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        snmpd
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prava-debian-snmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Права Debian-snmp
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#skrypt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Скрипт
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#oid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OID
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zabbix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zabbix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prtg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PRTG
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#diahnostyka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Діагностика
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trap-y" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trap-и
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Навігація" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Мій Нотатник
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../debian_init/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Debian
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="freeradius-snmp">FreeRADIUS SNMP<a class="headerlink" href="#freeradius-snmp" title="Permanent link">&para;</a></h1>
+<div class="admonition danger">
+<p class="admonition-title">Увага!</p>
+<p>Пакети Debian <strong>3.2.7</strong> і InkBridge <strong>3.2.11</strong> SNMP не вміють. У бінарнику <code>freeradius</code> немає <code>rlm_snmp</code>, <code>mods-available/snmp</code> немає, <code>scripts/snmp-proxy</code> у <code>.deb</code> не кладуть. Файл <code>/usr/share/doc/freeradius/configuration/snmp</code> — інструкція до патча 2.1.11.</p>
+</div>
+<p>Робочий шлях: <code>control-socket</code> → <code>radmin</code> → скрипт → <code>snmpd extend</code>. OID — <code>NET-SNMP-EXTEND-MIB</code>, дерево <code>.1.3.6.1.4.1.8072.1.3.2</code>. Модуля <code>sql</code> у цій збірці немає, пул SQL не знімай.</p>
+<p>Сокет в обох пакетах <code>/var/run/freeradius/freeradius.sock</code>. Конфіг: Debian <strong>3.2.7</strong> — <code>/etc/freeradius/3.0</code>, InkBridge <strong>3.2.11</strong> — <code>/etc/freeradius</code>. Нижче команди для InkBridge; для Debian допиши <code>/3.0</code>.</p>
+<p>Встановлення: <a href="../freeradius/">freeradius</a>, <a href="../freeradius_last/">freeradius_last</a>. Status-Server лишається для <code>radclient</code> і NAS-пінгів, SNMP його не питає.</p>
+<h2 id="control-socket">control-socket<a class="headerlink" href="#control-socket" title="Permanent link">&para;</a></h2>
+<p><code>sites-enabled</code> після пакета містить лише <code>default</code> і <code>inner-tunnel</code>. Сокет треба увімкнути самому.</p>
+<p>InkBridge:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ln<span class="w"> </span>-sfn<span class="w"> </span>../sites-available/control-socket<span class="w"> </span>/etc/freeradius/sites-enabled/control-socket
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>nano<span class="w"> </span>/etc/freeradius/sites-available/control-socket
+</code></pre></div>
+<p>Debian:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>ln<span class="w"> </span>-sfn<span class="w"> </span>../sites-available/control-socket<span class="w"> </span>/etc/freeradius/3.0/sites-enabled/control-socket
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>nano<span class="w"> </span>/etc/freeradius/3.0/sites-available/control-socket
+</code></pre></div>
+<p>Лиши дефолт: <code>peercred = yes</code>, <code>uid</code>/<code>gid</code> закоментовані, <code>mode</code> закоментований (= <code>ro</code>). <code>mode</code> тут — ACL команд <code>radmin</code>, не права файлу. Для статистики вистачає <code>ro</code>: <code>stats</code>, <code>show version</code>, <code>show uptime</code> мають прапорець <code>FR_READ</code>.</p>
+<div class="admonition danger">
+<p class="admonition-title">Увага!</p>
+<p><code>mode = rw</code> відкриває <code>terminate</code> і зміну конфігу.</p>
+<p><code>uid</code> і <code>gid</code> лишай закоментованими. При увімкненому <code>peercred</code> сервер звіряє UID і <strong>основний</strong> GID процесу. У <code>Debian-snmp</code> основна група <code>Debian-snmp</code>; додаткова <code>freerad</code> цю перевірку не проходить. <code>root</code> проходить завжди, тому скрипт від root бачить цифри, а <code>snmpd</code> отримує відмову.</p>
+<p>Сокет створюється з правами <code>0660</code>, власник <code>freerad:freerad</code>. Каталог <code>/var/run/freeradius</code> дає systemd: <code>RuntimeDirectoryMode=0775</code>. <code>freeradius -XC</code> лише перевіряє конфіг. Якщо каталог <code>root:root</code>, bind падає з <code>Permission denied</code>.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>freeradius<span class="w"> </span>-XC
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/var/run/freeradius
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>freeradius
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>ls<span class="w"> </span>-l<span class="w"> </span>/var/run/freeradius/freeradius.sock
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>radmin<span class="w"> </span>-f<span class="w"> </span>/var/run/freeradius/freeradius.sock<span class="w"> </span>-e<span class="w"> </span><span class="s2">"show version"</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>radmin<span class="w"> </span>-f<span class="w"> </span>/var/run/freeradius/freeradius.sock<span class="w"> </span>-e<span class="w"> </span><span class="s2">"show uptime"</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>radmin<span class="w"> </span>-f<span class="w"> </span>/var/run/freeradius/freeradius.sock<span class="w"> </span>-e<span class="w"> </span><span class="s2">"stats queue"</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>radmin<span class="w"> </span>-f<span class="w"> </span>/var/run/freeradius/freeradius.sock<span class="w"> </span>-e<span class="w"> </span><span class="s2">"stats client auth"</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>radmin<span class="w"> </span>-f<span class="w"> </span>/var/run/freeradius/freeradius.sock<span class="w"> </span>-e<span class="w"> </span><span class="s2">"stats client acct"</span>
+</code></pre></div>
+<p><code>show version</code> друкує один рядок, на 3.2.11 це <code>3.2.11 (git #…), for host …</code>. <code>show uptime</code> друкує <code>Up since …</code>, ключа <code>uptime</code> там немає.</p>
+<p><code>radmin</code> лежить у <code>/usr/sbin/radmin</code>, пакет <code>freeradius-utils</code>.</p>
+<h2 id="snmpd">snmpd<a class="headerlink" href="#snmpd" title="Permanent link">&para;</a></h2>
+<p>Користувача <code>Debian-snmp</code> створює пакет <code>snmpd</code>. Поки пакета немає, <code>su Debian-snmp</code> і <code>setfacl -m u:Debian-snmp</code> не працюють.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>snmp<span class="w"> </span>snmpd<span class="w"> </span>acl
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>getent<span class="w"> </span>passwd<span class="w"> </span>Debian-snmp
+</code></pre></div>
+<p>Дефолтний <code>/etc/snmp/snmpd.conf</code> на trixie:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>agentaddress  127.0.0.1,[::1]
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>view   systemonly  included   .1.3.6.1.2.1.1
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>view   systemonly  included   .1.3.6.1.2.1.25.1
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>rocommunity  public default -V systemonly
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>rocommunity6 public default -V systemonly
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>includeDir /etc/snmp/snmpd.conf.d
+</code></pre></div>
+<p><code>public</code> з <code>-V systemonly</code> ріже все, крім <code>system</code>. Walk по extend тоді відповідає <code>No more variables left in this MIB View</code>. Те саме буде, якщо в drop-in написати <code>allview included .1</code> без слова <code>view</code>: view не існує, snmpd закриває все дерево, включно з <code>.1</code>.</p>
+<div class="admonition danger">
+<p class="admonition-title">Увага!</p>
+<p><code>agentaddress</code> у drop-in дописується до рядка в головному файлі, а не замінює його. Два активні рядки = bind <code>127.0.0.1:161</code> і потім <code>0.0.0.0:161</code> → <code>Error opening specified endpoint "udp:161"</code>, сервіс не стартує. Зайвий <code>[::1]</code> при вимкненому IPv6 теж валить старт.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>sed<span class="w"> </span>-i.bak<span class="w"> </span>-E<span class="w"> </span><span class="s1">'s/^[[:space:]]*(agentaddress|rocommunity|rocommunity6|view)[[:space:]]/#\1 /'</span><span class="w"> </span>/etc/snmp/snmpd.conf
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'^[[:space:]]*agentaddress'</span><span class="w"> </span>/etc/snmp/snmpd.conf<span class="w"> </span>/etc/snmp/snmpd.conf.d/*
+</code></pre></div>
+<p>Після <code>sed</code> незакоментованого <code>agentaddress</code> у головному файлі бути не має. Після drop-in активним лишається лише <code>99_bind_address.conf</code>.</p>
+<p><code>udp:161</code> слухає всі IPv4-адреси хоста, включно з <code>127.0.0.1</code>. Обмеження хто може питати — <code>WHITE_LIST</code> на UDP/161.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' &gt; /etc/snmp/snmpd.conf.d/10_community.conf</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="s">view allview included .1</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="s">rocommunity public default -V allview</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="s">rocommunity public localhost -V allview</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="s">rocommunity public 127.0.0.1 -V allview</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="s">EOF</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' &gt; /etc/snmp/snmpd.conf.d/99_bind_address.conf</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="s">agentaddress udp:161</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="s">EOF</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' &gt; /etc/snmp/snmpd.conf.d/99_extends.conf</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="s">extend freeradius /usr/local/bin/freeradius-snmp.sh</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="s">EOF</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a>chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span>/etc/snmp/snmpd.conf.d/*.conf
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a>grep<span class="w"> </span>-nE<span class="w"> </span><span class="s1">'^[[:space:]]*agentaddress'</span><span class="w"> </span>/etc/snmp/snmpd.conf<span class="w"> </span>/etc/snmp/snmpd.conf.d/*
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Увага!</p>
+<p><code>public</code> з view на все дерево лишається лише разом із правилом <code>ip saddr @WHITE_LIST ct state new udp dport 161</code>. Zabbix — <code>172.16.0.21</code>. У <code>WHITE_LIST</code> на rad ще стоїть <code>172.16.32.0/24</code>, тож SNMP з цієї мережі теж проходить на будь-який локальний IP хоста. Сторінка <a href="../nftables/">nftables</a> цього правила не містить — дивись живий <code>nft list ruleset</code>.</p>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>snmpd
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>snmpd
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>ss<span class="w"> </span>-ulnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">':161'</span>
+</code></pre></div>
+<p><code>ss</code> має показати <code>0.0.0.0:161</code>.</p>
+<h2 id="prava-debian-snmp">Права Debian-snmp<a class="headerlink" href="#prava-debian-snmp" title="Permanent link">&para;</a></h2>
+<p><code>snmpd</code> ганяє <code>extend</code> від <code>Debian-snmp</code>. Сокет <code>0660</code> цьому користувачу закритий.</p>
+<p>Група <code>freerad</code> читає <code>clients.conf</code> і решту конфігу з секретами. Для моніторингу вужче ACL на каталог і сокет. Сокет пересоздається при старті <code>freeradius</code>, тому ACL вішається і на старт radius, і на старт <code>snmpd</code>. Обидва хуки йдуть від root: <code>+</code>. У <code>freeradius</code> ще <code>-</code>, щоб збій ACL не валив radius. Немає сокета — скрипт виходить з <code>0</code>: <code>snmpd</code> стартує і без radius. Коли radius підніметься, <code>ExecStartPost</code> знову поставить ACL.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' &gt; /usr/local/sbin/freeradius-sock-acl.sh</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="s">#!/bin/sh</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="s">sock=/var/run/freeradius/freeradius.sock</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="s">getent passwd Debian-snmp &gt;/dev/null || exit 1</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="s">if [ ! -S "$sock" ] &amp;&amp; systemctl is-active --quiet freeradius.service; then</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="s">    i=0</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="s">    while [ ! -S "$sock" ] &amp;&amp; [ "$i" -lt 50 ]; do</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="s">        i=$((i + 1))</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="s">        sleep 0.1</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="s">    done</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="s">fi</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="s">[ -S "$sock" ] || exit 0</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="s">[ -d /var/run/freeradius ] &amp;&amp; setfacl -m u:Debian-snmp:rx /var/run/freeradius</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="s">setfacl -m u:Debian-snmp:rw "$sock"</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="s">EOF</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>/usr/local/sbin/freeradius-sock-acl.sh
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a>install<span class="w"> </span>-d<span class="w"> </span>/etc/systemd/system/freeradius.service.d
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' &gt; /etc/systemd/system/freeradius.service.d/snmp-acl.conf</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a><span class="s">[Service]</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a><span class="s">ExecStartPost=-+/usr/local/sbin/freeradius-sock-acl.sh</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a><span class="s">EOF</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>
+<a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>install<span class="w"> </span>-d<span class="w"> </span>/etc/systemd/system/snmpd.service.d
+<a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' &gt; /etc/systemd/system/snmpd.service.d/freeradius-acl.conf</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a><span class="s">[Unit]</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a><span class="s">After=freeradius.service</span>
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a>
+<a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a><span class="s">[Service]</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30" href="#__codelineno-8-30"></a><span class="s">ExecStartPre=+/usr/local/sbin/freeradius-sock-acl.sh</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31" href="#__codelineno-8-31"></a><span class="s">EOF</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32" href="#__codelineno-8-32"></a>
+<a id="__codelineno-8-33" name="__codelineno-8-33" href="#__codelineno-8-33"></a>systemctl<span class="w"> </span>daemon-reload
+<a id="__codelineno-8-34" name="__codelineno-8-34" href="#__codelineno-8-34"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>freeradius
+<a id="__codelineno-8-35" name="__codelineno-8-35" href="#__codelineno-8-35"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>snmpd
+<a id="__codelineno-8-36" name="__codelineno-8-36" href="#__codelineno-8-36"></a>getfacl<span class="w"> </span>/var/run/freeradius/freeradius.sock
+<a id="__codelineno-8-37" name="__codelineno-8-37" href="#__codelineno-8-37"></a>runuser<span class="w"> </span>-u<span class="w"> </span>Debian-snmp<span class="w"> </span>--<span class="w"> </span>radmin<span class="w"> </span>-f<span class="w"> </span>/var/run/freeradius/freeradius.sock<span class="w"> </span>-e<span class="w"> </span><span class="s2">"stats client auth"</span>
+</code></pre></div>
+<div class="admonition danger">
+<p class="admonition-title">Увага!</p>
+<p>Швидкий варіант, якщо ACL не хочеться: <code>usermod -aG freerad Debian-snmp</code> і <code>systemctl restart snmpd</code>. Після цього <code>Debian-snmp</code> читає секрети radius.</p>
+<p>Права <code>0666</code> на сокет відкривають <code>radmin</code> будь-якому локальному процесу. Навіть <code>mode = ro</code> віддає список клієнтів і статистику. <code>radmin</code> пише в сокет, тому потрібні саме <code>rw</code>.</p>
+</div>
+<h2 id="skrypt">Скрипт<a class="headerlink" href="#skrypt" title="Permanent link">&para;</a></h2>
+<p>Один рядок скрипта = один OID. Порядок фіксований, 42 рядки. Лічильники віддавай накопичувальні: швидкість рахують Zabbix і PRTG, і вони не заважають одне одному.</p>
+<p><code>radmin</code> викликається 5 разів, по одному на команду. Розбір по ключу: порядок рядків у <code>stats client auth</code> інший, ніж порядок OID.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' &gt; /usr/local/bin/freeradius-snmp.sh</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="s">#!/bin/bash</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="s">SOCKET=/var/run/freeradius/freeradius.sock</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="s">RADMIN=/usr/sbin/radmin</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="s">rad() {</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="s">    "$RADMIN" -f "$SOCKET" -e "$1" 2&gt;/dev/null</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="s">}</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="s">OUT_VER=$(rad "show version") || exit 1</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="s">OUT_UP=$(rad "show uptime") || exit 1</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="s">OUT_Q=$(rad "stats queue") || exit 1</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="s">OUT_AUTH=$(rad "stats client auth") || exit 1</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="s">OUT_ACCT=$(rad "stats client acct") || exit 1</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="s">[ -n "$OUT_VER" ] &amp;&amp; [ -n "$OUT_UP" ] &amp;&amp; [ -n "$OUT_AUTH" ] || exit 1</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="s">val() {</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="s">    awk -v k="$2" '</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="s">        {</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="s">            sub(/^[ \t]+/, "")</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="s">            if ($1 == k) {</span>
+<a id="__codelineno-9-23" name="__codelineno-9-23" href="#__codelineno-9-23"></a><span class="s">                sub(/^[^ \t]+[ \t]+/, "")</span>
+<a id="__codelineno-9-24" name="__codelineno-9-24" href="#__codelineno-9-24"></a><span class="s">                print</span>
+<a id="__codelineno-9-25" name="__codelineno-9-25" href="#__codelineno-9-25"></a><span class="s">                exit</span>
+<a id="__codelineno-9-26" name="__codelineno-9-26" href="#__codelineno-9-26"></a><span class="s">            }</span>
+<a id="__codelineno-9-27" name="__codelineno-9-27" href="#__codelineno-9-27"></a><span class="s">        }</span>
+<a id="__codelineno-9-28" name="__codelineno-9-28" href="#__codelineno-9-28"></a><span class="s">    ' &lt;&lt;&lt; "$1"</span>
+<a id="__codelineno-9-29" name="__codelineno-9-29" href="#__codelineno-9-29"></a><span class="s">}</span>
+<a id="__codelineno-9-30" name="__codelineno-9-30" href="#__codelineno-9-30"></a>
+<a id="__codelineno-9-31" name="__codelineno-9-31" href="#__codelineno-9-31"></a><span class="s">echo "$OUT_VER" | head -n1</span>
+<a id="__codelineno-9-32" name="__codelineno-9-32" href="#__codelineno-9-32"></a><span class="s">echo "$OUT_UP" | head -n1</span>
+<a id="__codelineno-9-33" name="__codelineno-9-33" href="#__codelineno-9-33"></a>
+<a id="__codelineno-9-34" name="__codelineno-9-34" href="#__codelineno-9-34"></a><span class="s">for k in queue_len_internal queue_len_proxy queue_len_auth queue_len_acct queue_len_detail queue_pps_in queue_pps_out; do</span>
+<a id="__codelineno-9-35" name="__codelineno-9-35" href="#__codelineno-9-35"></a><span class="s">    v=$(val "$OUT_Q" "$k")</span>
+<a id="__codelineno-9-36" name="__codelineno-9-36" href="#__codelineno-9-36"></a><span class="s">    echo "${v:-0}"</span>
+<a id="__codelineno-9-37" name="__codelineno-9-37" href="#__codelineno-9-37"></a><span class="s">done</span>
+<a id="__codelineno-9-38" name="__codelineno-9-38" href="#__codelineno-9-38"></a>
+<a id="__codelineno-9-39" name="__codelineno-9-39" href="#__codelineno-9-39"></a><span class="s">for k in requests responses accepts rejects challenges malformed bad_authenticator dropped invalid dup; do</span>
+<a id="__codelineno-9-40" name="__codelineno-9-40" href="#__codelineno-9-40"></a><span class="s">    v=$(val "$OUT_AUTH" "$k")</span>
+<a id="__codelineno-9-41" name="__codelineno-9-41" href="#__codelineno-9-41"></a><span class="s">    echo "${v:-0}"</span>
+<a id="__codelineno-9-42" name="__codelineno-9-42" href="#__codelineno-9-42"></a><span class="s">done</span>
+<a id="__codelineno-9-43" name="__codelineno-9-43" href="#__codelineno-9-43"></a>
+<a id="__codelineno-9-44" name="__codelineno-9-44" href="#__codelineno-9-44"></a><span class="s">for k in requests responses malformed bad_authenticator dropped invalid dup; do</span>
+<a id="__codelineno-9-45" name="__codelineno-9-45" href="#__codelineno-9-45"></a><span class="s">    v=$(val "$OUT_ACCT" "$k")</span>
+<a id="__codelineno-9-46" name="__codelineno-9-46" href="#__codelineno-9-46"></a><span class="s">    echo "${v:-0}"</span>
+<a id="__codelineno-9-47" name="__codelineno-9-47" href="#__codelineno-9-47"></a><span class="s">done</span>
+<a id="__codelineno-9-48" name="__codelineno-9-48" href="#__codelineno-9-48"></a>
+<a id="__codelineno-9-49" name="__codelineno-9-49" href="#__codelineno-9-49"></a><span class="s">for k in elapsed.1us elapsed.10us elapsed.100us elapsed.1ms elapsed.10ms elapsed.100ms elapsed.1s elapsed.10s; do</span>
+<a id="__codelineno-9-50" name="__codelineno-9-50" href="#__codelineno-9-50"></a><span class="s">    v=$(val "$OUT_AUTH" "$k")</span>
+<a id="__codelineno-9-51" name="__codelineno-9-51" href="#__codelineno-9-51"></a><span class="s">    echo "${v:-0}"</span>
+<a id="__codelineno-9-52" name="__codelineno-9-52" href="#__codelineno-9-52"></a><span class="s">done</span>
+<a id="__codelineno-9-53" name="__codelineno-9-53" href="#__codelineno-9-53"></a>
+<a id="__codelineno-9-54" name="__codelineno-9-54" href="#__codelineno-9-54"></a><span class="s">for k in elapsed.1us elapsed.10us elapsed.100us elapsed.1ms elapsed.10ms elapsed.100ms elapsed.1s elapsed.10s; do</span>
+<a id="__codelineno-9-55" name="__codelineno-9-55" href="#__codelineno-9-55"></a><span class="s">    v=$(val "$OUT_ACCT" "$k")</span>
+<a id="__codelineno-9-56" name="__codelineno-9-56" href="#__codelineno-9-56"></a><span class="s">    echo "${v:-0}"</span>
+<a id="__codelineno-9-57" name="__codelineno-9-57" href="#__codelineno-9-57"></a><span class="s">done</span>
+<a id="__codelineno-9-58" name="__codelineno-9-58" href="#__codelineno-9-58"></a><span class="s">EOF</span>
+<a id="__codelineno-9-59" name="__codelineno-9-59" href="#__codelineno-9-59"></a>
+<a id="__codelineno-9-60" name="__codelineno-9-60" href="#__codelineno-9-60"></a>chown<span class="w"> </span>root:root<span class="w"> </span>/usr/local/bin/freeradius-snmp.sh
+<a id="__codelineno-9-61" name="__codelineno-9-61" href="#__codelineno-9-61"></a>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span>/usr/local/bin/freeradius-snmp.sh
+<a id="__codelineno-9-62" name="__codelineno-9-62" href="#__codelineno-9-62"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>snmpd
+</code></pre></div>
+<p>Секрета в скрипті немає, <code>0755</code> достатньо. <code>Debian-snmp</code> має вміти його виконати і достукатися до сокета.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>/usr/local/bin/freeradius-snmp.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>nl<span class="w"> </span>-ba
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>runuser<span class="w"> </span>-u<span class="w"> </span>Debian-snmp<span class="w"> </span>--<span class="w"> </span>/usr/local/bin/freeradius-snmp.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>head
+</code></pre></div>
+<p>Від root і від <code>Debian-snmp</code> мають зійтися рядки 10–12. Порожній вивід і код 1 — <code>radmin</code> не відкрив сокет, або в <code>control-socket</code> виставлені <code>uid</code>/<code>gid</code>. Тоді <code>snmpwalk</code> покаже порожні <code>STRING</code>, не нулі.</p>
+<h2 id="oid">OID<a class="headerlink" href="#oid" title="Permanent link">&para;</a></h2>
+<p>Префікс: <code>.1.3.6.1.4.1.8072.1.3.2.4.1.2.10.102.114.101.101.114.97.100.105.117.115</code></p>
+<p><code>10</code> — довжина імені <code>freeradius</code>, далі ASCII <code>f r e e r a d i u s</code>. Останній компонент — номер рядка скрипта.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>snmpwalk<span class="w"> </span>-On<span class="w"> </span>-v2c<span class="w"> </span>-c<span class="w"> </span>public<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="s1">'NET-SNMP-EXTEND-MIB::nsExtendOutLine."freeradius"'</span>
+</code></pre></div>
+<p><code>extend</code> завжди віддає <code>STRING</code>, навіть для чисел. Zabbix і PRTG самі приводять рядок до числа.</p>
+<p>Ім’я <code>elapsed.*</code> — нижня межа кошика. Код 3.2.11 кладе відповідь так:</p>
+<table>
+<thead>
+<tr>
+<th>Ключ</th>
+<th>Затримка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>elapsed.1us</code></td>
+<td><code>&lt; 10 µs</code></td>
+</tr>
+<tr>
+<td><code>elapsed.10us</code></td>
+<td><code>10 µs … &lt; 100 µs</code></td>
+</tr>
+<tr>
+<td><code>elapsed.100us</code></td>
+<td><code>100 µs … &lt; 1 ms</code></td>
+</tr>
+<tr>
+<td><code>elapsed.1ms</code></td>
+<td><code>1 ms … &lt; 10 ms</code></td>
+</tr>
+<tr>
+<td><code>elapsed.10ms</code></td>
+<td><code>10 ms … &lt; 100 ms</code></td>
+</tr>
+<tr>
+<td><code>elapsed.100ms</code></td>
+<td><code>100 ms … &lt; 1 s</code></td>
+</tr>
+<tr>
+<td><code>elapsed.1s</code></td>
+<td><code>1 s … &lt; 10 s</code></td>
+</tr>
+<tr>
+<td><code>elapsed.10s</code></td>
+<td><code>≥ 10 s</code></td>
+</tr>
+</tbody>
+</table>
+<p>Пакети без відповіді в гістограму не потрапляють. Сума <code>elapsed.*</code> дорівнює <code>responses</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Рядок</th>
+<th>OID</th>
+<th>Метрика</th>
+<th>Тип</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>….1</code></td>
+<td><code>show version</code></td>
+<td>рядок</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>….2</code></td>
+<td><code>Up since …</code></td>
+<td>рядок</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>….3</code></td>
+<td><code>queue_len_internal</code></td>
+<td>gauge</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>….4</code></td>
+<td><code>queue_len_proxy</code></td>
+<td>gauge</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>….5</code></td>
+<td><code>queue_len_auth</code></td>
+<td>gauge</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>….6</code></td>
+<td><code>queue_len_acct</code></td>
+<td>gauge</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>….7</code></td>
+<td><code>queue_len_detail</code></td>
+<td>gauge</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>….8</code></td>
+<td><code>queue_pps_in</code></td>
+<td>gauge</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>….9</code></td>
+<td><code>queue_pps_out</code></td>
+<td>gauge</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>….10</code></td>
+<td>auth <code>requests</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>….11</code></td>
+<td>auth <code>responses</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>….12</code></td>
+<td>auth <code>accepts</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>….13</code></td>
+<td>auth <code>rejects</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>….14</code></td>
+<td>auth <code>challenges</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>….15</code></td>
+<td>auth <code>malformed</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>….16</code></td>
+<td>auth <code>bad_authenticator</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>….17</code></td>
+<td>auth <code>dropped</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>….18</code></td>
+<td>auth <code>invalid</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>….19</code></td>
+<td>auth <code>dup</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>….20</code></td>
+<td>acct <code>requests</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>….21</code></td>
+<td>acct <code>responses</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>….22</code></td>
+<td>acct <code>malformed</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>….23</code></td>
+<td>acct <code>bad_authenticator</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>….24</code></td>
+<td>acct <code>dropped</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>….25</code></td>
+<td>acct <code>invalid</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>….26</code></td>
+<td>acct <code>dup</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>27–34</td>
+<td><code>….27</code> … <code>….34</code></td>
+<td>auth <code>elapsed.1us</code> … <code>elapsed.10s</code></td>
+<td>counter</td>
+</tr>
+<tr>
+<td>35–42</td>
+<td><code>….35</code> … <code>….42</code></td>
+<td>acct <code>elapsed.1us</code> … <code>elapsed.10s</code></td>
+<td>counter</td>
+</tr>
+</tbody>
+</table>
+<p><code>invalid</code> — пакет з IP, якого немає в <code>clients.conf</code>. <code>bad_authenticator</code> — не той secret або зіпсований <code>Message-Authenticator</code>. <code>dropped</code> — черга, таймаут, відмова модуля. <code>dup</code> — NAS повторив запит, бо не дочекався відповіді.</p>
+<p>Повний OID рядка 10:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>.1.3.6.1.4.1.8072.1.3.2.4.1.2.10.102.114.101.101.114.97.100.105.117.115.10
+</code></pre></div>
+<p>З Zabbix ходи на IP хоста, community <code>public</code>. <code>snmpd</code> слухає <code>0.0.0.0:161</code>.</p>
+<h2 id="zabbix">Zabbix<a class="headerlink" href="#zabbix" title="Permanent link">&para;</a></h2>
+<p>На хості radius, інтерфейс SNMP.</p>
+<ul>
+<li>Рядки 1–2: Type of information <code>Character</code> / <code>Text</code>.</li>
+<li>Рядки 3–9: <code>Numeric (unsigned)</code>, без preprocessing.</li>
+<li>Рядки 10–42: <code>Numeric (float)</code>, preprocessing <code>Change per second</code>.</li>
+</ul>
+<p>Шаблон вішай на всі rad-хости. OID від імені <code>freeradius</code> не залежить від IP.</p>
+<p>Якщо на хості вже стоїть <a href="../zabbix_agent/">zabbix-agent</a>, можна без SNMP:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>usermod<span class="w"> </span>-aG<span class="w"> </span>freerad<span class="w"> </span>zabbix
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>cat<span class="w"> </span><span class="s">&lt;&lt;'EOF' &gt; /etc/zabbix/zabbix_agentd.d/freeradius.conf</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="s">UserParameter=freeradius.auth,/usr/sbin/radmin -f /var/run/freeradius/freeradius.sock -e "stats client auth"</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="s">UserParameter=freeradius.acct,/usr/sbin/radmin -f /var/run/freeradius/freeradius.sock -e "stats client acct"</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="s">UserParameter=freeradius.queue,/usr/sbin/radmin -f /var/run/freeradius/freeradius.sock -e "stats queue"</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="s">EOF</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>zabbix-agent
+</code></pre></div>
+<p>Користувачу <code>zabbix</code> теж потрібен доступ до сокета: ACL <code>u:zabbix:rx</code> на каталог і <code>u:zabbix:rw</code> на сокет, або група <code>freerad</code>. Агент віддає сирий текст <code>radmin</code>, ключі розбирай dependent item / preprocessing.</p>
+<h2 id="prtg">PRTG<a class="headerlink" href="#prtg" title="Permanent link">&para;</a></h2>
+<p>Сенсор <code>SNMP Custom</code> на кожен числовий OID. <code>SNMP Custom Advanced</code> тримає до 10 каналів, на 42 метрики треба кілька сенсорів.</p>
+<ul>
+<li>Рядки 1–2: <code>SNMP Custom String</code>.</li>
+<li>Рядки 3–9: Value Type <code>Absolute</code>.</li>
+<li>Рядки 10–42: Value Type <code>Delta (counter)</code>.</li>
+</ul>
+<p>Community і порт ті самі, що для walk.</p>
+<h2 id="diahnostyka">Діагностика<a class="headerlink" href="#diahnostyka" title="Permanent link">&para;</a></h2>
+<p>Walk порожній, скрипт від root друкує цифри:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>grep<span class="w"> </span>-vE<span class="w"> </span><span class="s1">'^\s*(#|$)'</span><span class="w"> </span>/etc/snmp/snmpd.conf<span class="w"> </span>/etc/snmp/snmpd.conf.d/*
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>snmpwalk<span class="w"> </span>-On<span class="w"> </span>-v2c<span class="w"> </span>-c<span class="w"> </span>public<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span>.1
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>runuser<span class="w"> </span>-u<span class="w"> </span>Debian-snmp<span class="w"> </span>--<span class="w"> </span>/usr/local/bin/freeradius-snmp.sh
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/var/run/freeradius
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>journalctl<span class="w"> </span>-u<span class="w"> </span>snmpd<span class="w"> </span>-u<span class="w"> </span>freeradius<span class="w"> </span>-n<span class="w"> </span><span class="m">50</span><span class="w"> </span>--no-pager
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>No more variables left in this MIB View</code> навіть на <code>.1</code></td>
+<td>лишився <code>rocommunity public … -V systemonly</code>, або рядок <code>allview included .1</code> без <code>view</code></td>
+</tr>
+<tr>
+<td><code>snmpwalk</code> порожні <code>STRING</code> або всі нулі, root бачить лічильники</td>
+<td><code>Debian-snmp</code> не відкриває сокет, або в <code>control-socket</code> стоять <code>uid</code>/<code>gid</code>. Старий скрипт підставляв <code>0</code>, цей виходить з кодом 1</td>
+</tr>
+<tr>
+<td>рядок 2 = <code>0</code>, решта жива</td>
+<td>скрипт шукає ключ <code>uptime</code>; <code>show uptime</code> друкує <code>Up since …</code></td>
+</tr>
+<tr>
+<td>рядок 1 порожній <code>STRING:</code></td>
+<td><code>radmin</code> не відповів, <code>show version</code> не дійшов</td>
+</tr>
+<tr>
+<td><code>snmpd</code> не стартує, journal <code>Error opening specified endpoint "udp:161"</code></td>
+<td>у <code>snmpd.conf</code> лишився <code>agentaddress 127.0.0.1,[::1]</code>, drop-in дописав <code>udp:161</code></td>
+</tr>
+<tr>
+<td><code>snmpd</code> не стартує, journal <code>Error opening specified endpoint "[::1]"</code></td>
+<td>у списку <code>agentaddress</code> лишився <code>[::1]</code> при вимкненому IPv6</td>
+</tr>
+<tr>
+<td><code>snmpd</code> active, extend порожній, <code>freeradius</code> inactive</td>
+<td>сокета немає, ACL ще не ставився. <code>systemctl start freeradius</code> — <code>ExecStartPost</code> повісить ACL</td>
+</tr>
+<tr>
+<td><code>extend</code> не виконується</td>
+<td>скрипт не <code>+x</code>, або шлях не <code>/usr/local/bin/freeradius-snmp.sh</code></td>
+</tr>
+<tr>
+<td><code>Failed binding to .../freeradius.sock: Permission denied</code></td>
+<td><code>/var/run/freeradius</code> не <code>freerad:freerad</code> або немає <code>w</code> у власника. Після зупинки сервісу каталог інколи лишається <code>root:root</code></td>
+</tr>
+<tr>
+<td><code>Service has no ExecStart=</code> і <code>Assignment outside of section</code> у <code>/etc/systemd/system/freeradius.service</code></td>
+<td>цей файл повністю підміняє юніт пакета. Drop-in має лежати лише в <code>freeradius.service.d/</code>. Битий файл прибери: <code>mv /etc/systemd/system/freeradius.service /root/freeradius.service.bad</code></td>
+</tr>
+<tr>
+<td><code>su: user Debian-snmp does not exist</code></td>
+<td>пакет <code>snmpd</code> ще не ставили</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trap-y">Trap-и<a class="headerlink" href="#trap-y" title="Permanent link">&para;</a></h2>
+<p>Polling це не замінює. <code>trigger.conf</code> кличе <code>/usr/bin/snmptrap</code> на start/stop і HUP.</p>
+<p>InkBridge:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>snmp
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/^#\$INCLUDE trigger.conf/$INCLUDE trigger.conf/'</span><span class="w"> </span>/etc/freeradius/radiusd.conf
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>nano<span class="w"> </span>/etc/freeradius/trigger.conf
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>freeradius<span class="w"> </span>-XC
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>systemctl<span class="w"> </span>restart<span class="w"> </span>freeradius
+</code></pre></div>
+<p>Debian: ті самі файли в <code>/etc/freeradius/3.0/</code>.</p>
+<p>У <code>trigger.conf</code> заміни <code>community</code> і <code>agent</code> на приймач. Без <code>FREERADIUS-NOTIFICATION-MIB</code> <code>snmptrap</code> пакет не збере. Вмикай лише якщо trap-и хтось слухає.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.instant", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0456\u0439\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u0421\u043a\u043e\u043f\u0456\u044e\u0432\u0430\u0442\u0438 \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0429\u0435 1 \u0437\u0431\u0456\u0433 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.more.other": "\u0429\u0435 # \u0437\u0431\u0456\u0433\u0456\u0432 \u043d\u0430 \u0446\u0456\u0439 \u0441\u0442\u043e\u0440\u0456\u043d\u0446\u0456", "search.result.none": "\u0417\u0431\u0456\u0433\u0456\u0432 \u043d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0437\u0431\u0456\u0433", "search.result.other": "\u0417\u043d\u0430\u0439\u0434\u0435\u043d\u043e # \u0437\u0431\u0456\u0433\u0456\u0432", "search.result.placeholder": "\u0420\u043e\u0437\u043f\u043e\u0447\u043d\u0456\u0442\u044c \u043f\u0438\u0441\u0430\u0442\u0438 \u0434\u043b\u044f \u043f\u043e\u0448\u0443\u043a\u0443", "search.result.term.missing": "\u041d\u0435 \u0437\u043d\u0430\u0439\u0434\u0435\u043d\u043e \u0437\u0430\u043f\u0438\u0442\u0443", "select.version": "\u041e\u0431\u0440\u0430\u0442\u0438 \u0432\u0435\u0440\u0441\u0456\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
