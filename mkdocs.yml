@@ -1,0 +1,59 @@
+site_name: Мій Нотатник
+site_description: Нотатки по NoDeny, Debian, FreeBSD і мережі
+site_url: https://ndp.pp.ua/
+docs_dir: docs
+
+validation:
+  omitted_files: info
+  not_found: info
+  absolute_links: info
+  unrecognized_links: info
+  anchors: info
+
+theme:
+  name: material
+  language: uk
+theme:
+  name: material
+  language: uk
+  features:
+    # Прибираємо navigation.sections — тоді папки 1-го рівня теж матимуть стрілочки згортання
+    # Прибираємо navigation.expand — тоді гілки будуть згорнуті, поки ви на них не натиснете
+    - navigation.indexes      # Дозволяє папці мати власну сторінку index.md при кліку на назву
+    - navigation.path         # Додає "хлібні крихти" (шлях по дереву) над заголовком сторінки
+    - navigation.instant      # Плавний перехід без перезавантаження сторінки та скидання прокрутки меню
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: dark)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Темна тема
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Світла тема
+
+plugins:
+  - search
+  - mkdocs-nav-weight
+  - tags
+
+hooks:
+  - hooks.py
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences

@@ -1,0 +1,7 @@
+site/
+.cache/
+.venv/
+__pycache__/
+*.pyc
+.mkdocs-serve.out.log
+.mkdocs-serve.err.log
